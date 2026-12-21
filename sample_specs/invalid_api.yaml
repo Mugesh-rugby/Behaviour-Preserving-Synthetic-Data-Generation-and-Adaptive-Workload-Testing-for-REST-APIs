@@ -1,0 +1,44 @@
+# Deliberately broken OpenAPI document, used by tests/test_validator.py and
+# tests/test_loader.py to check error handling.
+#
+# Problems, on purpose:
+#   - missing info.title
+#   - duplicate operationId ('getThing' used twice)
+#   - a path parameter in the template that is never declared ({widget_id})
+#   - a required path parameter missing `required: true`
+#   - an unresolved $ref
+#   - an invalid HTTP method key ('fetch')
+openapi: 3.0.3
+info:
+  version: "1.0.0"
+
+paths:
+  /things/{thing_id}:
+    get:
+      operationId: getThing
+      parameters:
+        - name: thing_id
+          in: path
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: A thing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DoesNotExist"
+
+  /widgets/{widget_id}:
+    get:
+      operationId: getThing
+      responses:
+        "200":
+          description: A widget
+
+  /broken:
+    fetch:
+      operationId: fetchBroken
+      responses:
+        "200":
+          description: Not a real HTTP method
