@@ -7,6 +7,8 @@ venv/
 .env
 output/*
 !output/.gitkeep
+output_module2/*
+!output_module2/.gitkeep
 .vscode/
 .idea/
 *.log

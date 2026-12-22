@@ -1,10 +1,11 @@
 from __future__ import annotations
-
 from pathlib import Path
 
 import pytest
 
 from app.core.config import Settings
+
+from .conftest_module2 import *  # noqa: F401,F403 - re-export Module 2 fixtures
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_DIR = REPO_ROOT / "sample_specs"
