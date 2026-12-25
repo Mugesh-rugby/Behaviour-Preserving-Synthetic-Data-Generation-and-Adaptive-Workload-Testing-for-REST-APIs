@@ -10,7 +10,6 @@ from .conftest_module2 import *  # noqa: F401,F403 - re-export Module 2 fixtures
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SAMPLE_DIR = REPO_ROOT / "sample_specs"
 
-
 @pytest.fixture()
 def settings() -> Settings:
     return Settings(allowed_spec_dirs=(SAMPLE_DIR,))
