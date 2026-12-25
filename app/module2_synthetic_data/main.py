@@ -57,8 +57,9 @@ def main(argv: list[str] | None = None) -> int:
     json_path = export_json(dataset, model, out_dir / "dataset.json")
     report_path = export_quality_report(report, out_dir / "quality_report.md")
 
-    engine, metadata = create_schema(config.db_url, model)
-    write_tables(engine, metadata, model, {name: dataset.get_dataframe(name) for name in dataset.entity_names})
+    if args.db_url or True:  # always write to the (default sqlite) database unless disabled
+        engine, metadata = create_schema(config.db_url, model)
+        write_tables(engine, metadata, model, {name: dataset.get_dataframe(name) for name in dataset.entity_names})
 
     if not args.quiet:
         print(f"API:          {model.source_api_title}")

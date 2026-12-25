@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Demonstrates how Module 3 (Workflow Simulator) would consume Module 2's output.
+"""Superseded: Module 3 now actually exists (``app/module3_behaviour_engine/``,
+see ``docs/module3_documentation.md``). Run ``scripts/demo_module3_simulation.py``
+instead for a real demonstration (real dependency-aware workflows actually
+executed against a real reference API, not merely sketched below).
+
+This file is kept only as a historical record of how Module 2's delivery
+anticipated the Module 3 interface, before Module 3 was built. It still runs
+and its output is still accurate for what it actually does (a plausible,
+relationally-valid *call sequence*, not an executed one) - it just no longer
+describes Module 3 itself.
+
+---
+
+Original docstring: demonstrates how Module 3 (Workflow Simulator) would
+consume Module 2's output.
 
 This is a *stand-in* for Module 3 — Module 3 itself is explicitly out of scope
 for this task — but it exercises the real, intended interface end to end:

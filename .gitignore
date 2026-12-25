@@ -9,6 +9,12 @@ output/*
 !output/.gitkeep
 output_module2/*
 !output_module2/.gitkeep
+output_module3/*
+!output_module3/.gitkeep
+output_platform/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
 .vscode/
 .idea/
 *.log

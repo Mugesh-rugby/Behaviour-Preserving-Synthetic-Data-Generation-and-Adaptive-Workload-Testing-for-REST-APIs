@@ -13,3 +13,8 @@ SQLAlchemy==2.1.10
 pandas==2.3.3
 numpy==2.5.3
 scipy==1.18.1
+
+# Module 3 - Behaviour and Workflow Simulator
+# No new dependencies: it reuses httpx (API execution), numpy (metrics
+# percentiles), and fastapi/uvicorn (the in-repo mock reference API used for
+# testing and demonstration - see tests/support/mock_ecommerce_api.py).

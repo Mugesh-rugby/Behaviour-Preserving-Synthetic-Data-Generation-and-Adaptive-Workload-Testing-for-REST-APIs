@@ -65,6 +65,15 @@ def array_item_ref_names(entry: SchemaCatalogueEntry) -> dict[str, str]:
     return out
 
 
+def schema_node_to_field_spec(name: str, prop: SchemaNode, required: bool, path: str) -> FieldSpec:
+    """Public entry point for ``_to_field_spec``, for other modules (e.g. Module 3's
+    ``request_builder``) that need the same SchemaNode -> FieldSpec conversion for a
+    node that isn't reached through a :class:`SchemaCatalogueEntry` (an endpoint's
+    inline request-body schema, say). Kept as a thin public alias rather than
+    duplicating the conversion logic a second time."""
+    return _to_field_spec(name, prop, required, path)
+
+
 def _to_field_spec(name: str, prop: SchemaNode, required: bool, path: str) -> FieldSpec:
     return FieldSpec(
         name=name,
